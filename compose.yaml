@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hatbodol
+      POSTGRES_USER: hatbodol
+      POSTGRES_PASSWORD: ${HATBODOL_DB_PASSWORD:?Set a strong database password in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hatbodol -d hatbodol"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      HATBODOL_DB_URL: jdbc:postgresql://db:5432/hatbodol
+      HATBODOL_DB_USER: hatbodol
+      HATBODOL_DB_PASSWORD: ${HATBODOL_DB_PASSWORD:?Set a strong database password in .env}
+      HATBODOL_ADMIN_EMAIL: ${HATBODOL_ADMIN_EMAIL:?Set administrator email}
+      HATBODOL_ADMIN_PASSWORD: ${HATBODOL_ADMIN_PASSWORD:?Set administrator initial password}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+volumes:
+  database:

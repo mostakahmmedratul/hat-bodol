@@ -1,0 +1,8 @@
+.git
+target
+node_modules
+frontend/generated
+src/main/frontend/generated
+data
+.env
+*.log

@@ -1,0 +1,17 @@
+target/
+node_modules/
+frontend/generated/
+src/main/frontend/generated/
+.vaadin/
+.vite/
+data/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.DS_Store
+
+.attach_pid*
+__pycache__/
+*.pyc
